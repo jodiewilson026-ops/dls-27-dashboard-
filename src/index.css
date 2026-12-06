@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Barlow Condensed", sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: #060606;
+    color: #ffffff;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.dls-metallic-panel {
+  background: linear-gradient(165deg, rgba(14, 14, 14, 0.76) 0%, rgba(7, 7, 7, 0.84) 100%);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(212, 175, 55, 0.28);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 215, 0, 0.08);
+}
+
+.dls-silver-strip {
+  background: linear-gradient(90deg, rgba(212, 175, 55, 0.16) 0%, rgba(255, 215, 0, 0.06) 50%, rgba(156, 121, 37, 0.16) 100%);
+}
+
+.dls-gold-panel {
+  background: linear-gradient(150deg, rgba(156, 121, 37, 0.24) 0%, rgba(10, 10, 10, 0.82) 68%);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 215, 0, 0.48);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65), 0 0 28px rgba(212, 175, 55, 0.12);
+}
+
+.dls-gold-button {
+  background: linear-gradient(135deg, #FFD700 0%, #D4AF37 55%, #9C7925 100%);
+  color: #080808;
+  box-shadow: 0 4px 14px rgba(212, 175, 55, 0.25);
+}
+
+.dls-gold-button:hover {
+  background: linear-gradient(135deg, #FFE44D 0%, #E0BC46 60%, #B38B2D 100%);
+}
+
+.dls-gold-text {
+  background: linear-gradient(135deg, #FFD700 0%, #D4AF37 65%, #F5E6A8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.dls-trophy-halo {
+  background:
+    radial-gradient(circle at 50% 42%, rgba(255, 215, 0, 0.22) 0%, rgba(212, 175, 55, 0.10) 28%, rgba(156, 121, 37, 0.04) 48%, transparent 72%),
+    radial-gradient(ellipse 46% 12% at 50% 82%, rgba(255, 215, 0, 0.16) 0%, rgba(212, 175, 55, 0.06) 45%, transparent 76%);
+}
+
+.dls-trophy-edge-fade {
+  -webkit-mask-image: radial-gradient(ellipse 74% 78% at 50% 49%, #000000 54%, rgba(0, 0, 0, 0.72) 72%, transparent 96%);
+  mask-image: radial-gradient(ellipse 74% 78% at 50% 49%, #000000 54%, rgba(0, 0, 0, 0.72) 72%, transparent 96%);
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #060606;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2b2412;
+  border-radius: 4px;
+  border: 1px solid rgba(212, 175, 55, 0.25);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #463a1c;
+}

@@ -1,0 +1,45 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    function isVerifiedEmailUser() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+
+    function isSignedInParticipant() {
+      return request.auth != null && (
+        request.auth.token.email_verified == true ||
+        ('phone_number' in request.auth.token && request.auth.token.phone_number is string)
+      );
+    }
+
+    function isBootstrappedAdmin() {
+      return isVerifiedEmailUser() && request.auth.token.email == 'originaltribalchief016@gmail.com';
+    }
+
+    function isAdmin() {
+      return isBootstrappedAdmin() || (
+        isVerifiedEmailUser() &&
+        firestore.exists(/databases/ai-studio-b941f7cd-6fb5-4d96-8b8e-5a0b16887e0f/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    // Default deny
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+
+    // Private team verification & scoreboard screenshots
+    match /evidence/{ownerUid}/{fileName} {
+      allow read: if isSignedInParticipant() && (
+        request.auth.uid == ownerUid ||
+        isAdmin()
+      );
+      allow create, update: if isSignedInParticipant() &&
+        request.auth.uid == ownerUid &&
+        request.resource.size <= 4 * 1024 * 1024 &&
+        request.resource.contentType.matches('image/(jpeg|jpg|png|webp)');
+      allow delete: if isAdmin();
+    }
+  }
+}

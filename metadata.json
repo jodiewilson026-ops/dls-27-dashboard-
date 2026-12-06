@@ -1,0 +1,6 @@
+{
+  "name": "DLS TOURNAMENT 2027",
+  "description": "Professional Dream League Soccer 2027 tournament management dashboard with live group standings, 48-match fixture scheduler, knockout bracket, top scorers, and Firebase Firestore persistence.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
